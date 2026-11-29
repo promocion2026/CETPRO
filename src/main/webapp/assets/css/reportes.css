@@ -1,0 +1,388 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   REPORTES Y ESTADÍSTICAS - CETPRO NUESTRA SEÑORA DE LAS MERCEDES
+   Gráficos Analíticos, Cards Modernos y Paleta Institucional.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.reportes-page-container {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2D3748;
+}
+
+/* ─── Encabezado Principal ─── */
+.reportes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.reportes-title {
+    color: #1A202C;
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.reportes-subtitle {
+    color: #718096;
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.reportes-actions-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-ano-academico {
+    background-color: #FFFFFF;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 50px;
+    padding: 8px 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #2D3748;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.btn-ano-academico:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+    color: #1A202C;
+}
+
+.btn-exportar-pdf {
+    background-color: #8B1419;
+    background: #8B1419;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 12px;
+    padding: 9px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(139, 20, 25, 0.35);
+    transition: all 0.2s ease;
+    text-decoration: none;
+}
+
+.btn-exportar-pdf:hover {
+    background-color: #6E0F13;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(110, 15, 19, 0.45);
+    color: #FFFFFF !important;
+}
+
+/* ─── Tarjetas de Gráficos Analíticos ─── */
+.analytics-chart-card {
+    background-color: #FFFFFF;
+    border-radius: 22px;
+    padding: 24px 26px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 270px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analytics-chart-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.chart-card-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.chart-card-title {
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #1A202C;
+    margin-bottom: 0;
+}
+
+.chart-card-sub {
+    font-size: 0.74rem;
+    color: #94A3B8;
+    font-weight: 500;
+}
+
+/* ─── Gráfico 1: Barras Verticales (Matrículas por Programa) ─── */
+.bars-chart-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    height: 175px;
+    padding-top: 20px;
+    padding-bottom: 6px;
+}
+
+.bar-col-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    height: 100%;
+    justify-content: flex-end;
+    position: relative;
+}
+
+.bar-value-label {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 6px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.bar-pill-fill {
+    width: 100%;
+    max-width: 44px;
+    background-color: #8B1419;
+    background: linear-gradient(180deg, #9F1217 0%, #7E0D11 100%);
+    border-radius: 6px 6px 0 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.bar-col-item:hover .bar-pill-fill {
+    background: linear-gradient(180deg, #C0141B 0%, #8B1419 100%);
+    filter: brightness(1.1);
+}
+
+.bar-col-item:hover .bar-value-label {
+    transform: translateY(-2px);
+    color: #8B1419;
+    font-weight: 800;
+}
+
+.bar-bottom-label {
+    font-size: 0.74rem;
+    color: #64748B;
+    margin-top: 8px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ─── Gráfico 2: Tendencia de Inscripciones (SVG Curva) ─── */
+.trend-chart-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 175px;
+}
+
+.trend-svg-container {
+    width: 100%;
+    height: 135px;
+}
+
+.trend-xaxis-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: #64748B;
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+/* ─── Gráfico 3: Distribución Donut ─── */
+.donut-chart-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 175px;
+    gap: 16px;
+}
+
+.donut-visual-container {
+    position: relative;
+    width: 130px;
+    height: 130px;
+    flex-shrink: 0;
+}
+
+.donut-center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.donut-center-total {
+    font-size: 0.72rem;
+    color: #718096;
+    display: block;
+    line-height: 1;
+}
+
+.donut-center-number {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #1A202C;
+    display: block;
+    line-height: 1.2;
+}
+
+.donut-legend-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.donut-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #475569;
+    font-weight: 600;
+}
+
+.donut-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+    flex-shrink: 0;
+}
+
+.dot-legend-green { background-color: #16A34A; }
+.dot-legend-red   { background-color: #8B1419; }
+.dot-legend-blue  { background-color: #2563EB; }
+
+/* ─── Tabla Inferior: Resumen por Programa Técnico ─── */
+.resumen-programas-card {
+    background-color: #FFFFFF;
+    border-radius: 22px;
+    padding: 26px 28px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
+    width: 100%;
+}
+
+.resumen-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.resumen-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1A202C;
+    margin-bottom: 0;
+}
+
+.badge-datos-consolidados {
+    background-color: #DCFCE7;
+    color: #15803D;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 50px;
+    display: inline-block;
+}
+
+.table-resumen-custom {
+    width: 100%;
+    margin-top: 4px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-resumen-custom th {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #718096;
+    padding: 12px 16px;
+    border-bottom: 1.5px solid #EDF2F7;
+    white-space: nowrap;
+}
+
+.table-resumen-custom th.th-num {
+    text-align: right;
+}
+
+.table-resumen-custom td {
+    padding: 16px 16px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+    font-size: 0.88rem;
+}
+
+.table-resumen-custom tr:last-child td {
+    border-bottom: none;
+}
+
+.table-resumen-custom tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table-resumen-custom tbody tr:hover {
+    background-color: #FAFAFC;
+}
+
+.resumen-prog-nombre {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1E293B;
+}
+
+.resumen-num-cell {
+    font-size: 0.90rem;
+    color: #334155;
+    text-align: right;
+    font-weight: 500;
+}
+
+.resumen-tasa-green {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #16A34A;
+    text-align: right;
+}
+
+/* ─── Soporte de Impresión / PDF ─── */
+@media print {
+    .sidebar-mercedes, .topbar-mercedes, .btn-exportar-pdf, .barra-carga {
+        display: none !important;
+    }
+    .main-wrapper-mercedes {
+        margin-left: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+    }
+    .analytics-chart-card, .resumen-programas-card {
+        box-shadow: none !important;
+        border: 1px solid #E2E8F0 !important;
+        page-break-inside: avoid;
+    }
+}

@@ -1,0 +1,658 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   GESTIÓN DE MATRÍCULAS - CETPRO NUESTRA SEÑORA DE LAS MERCEDES
+   Paleta: Rojo Institucional (#8B1419 / #C0141B), Fondos Claros (#F4F5F8),
+   Tipografía Poppins / Inter y Cards Modernos.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.matriculas-page-container {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2D3748;
+}
+
+/* ─── Encabezado Principal ─── */
+.matriculas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.matriculas-title {
+    color: #7B181E;
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.matriculas-subtitle {
+    color: #718096;
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.badge-sistema-institucional {
+    background-color: #FFFFFF;
+    border: 1.5px solid #F0DCDC;
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #8B1A1E;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* ─── Tarjetas KPI / Métricas ─── */
+.metric-kpi-card {
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 24px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.metric-kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.metric-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.metric-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.metric-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.metric-dot.dot-red {
+    background-color: #C0141B;
+}
+
+.metric-dot.dot-green {
+    background-color: #16A34A;
+}
+
+.metric-dot.dot-dark {
+    background-color: #1E293B;
+}
+
+.metric-value {
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: #1A1A1A;
+    line-height: 1.15;
+    margin-bottom: 0;
+}
+
+/* ─── Barra de Filtros y Búsqueda ─── */
+.matriculas-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.search-field-container {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 380px;
+}
+
+.search-field-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 0.95rem;
+}
+
+.search-field-input {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 11px 14px 11px 40px;
+    font-size: 0.90rem;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-field-input:focus {
+    border-color: #8B1A1E;
+    box-shadow: 0 0 0 3px rgba(139, 26, 30, 0.12);
+}
+
+.filter-selects-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-select {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 32px 10px 16px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #4A5568;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23718096' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    transition: all 0.2s ease;
+}
+
+.filter-select:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+.filter-select:focus {
+    border-color: #8B1A1E;
+    box-shadow: 0 0 0 3px rgba(139, 26, 30, 0.12);
+}
+
+.btn-nueva-matricula {
+    background-color: #A11419;
+    background: #A11419;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(161, 20, 25, 0.35);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    margin-left: auto;
+}
+
+.btn-nueva-matricula:hover {
+    background-color: #7E0D11;
+    transform: scale(1.02);
+    box-shadow: 0 6px 18px rgba(126, 13, 17, 0.45);
+    color: #FFFFFF !important;
+}
+
+/* ─── Tarjeta Principal de la Tabla ─── */
+.matriculas-content-card {
+    background-color: #FFFFFF;
+    border-radius: 22px;
+    padding: 26px 28px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
+    height: 100%;
+}
+
+.table-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.table-section-title {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: #7B181E;
+    margin-bottom: 0;
+}
+
+.table-registros-counter {
+    color: #718096;
+    font-size: 0.86rem;
+    font-weight: 500;
+}
+
+/* ─── Tabla de Matrículas Recientes ─── */
+.table-matriculas-custom {
+    width: 100%;
+    margin-top: 6px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-matriculas-custom th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #718096;
+    padding: 12px 14px;
+    border-bottom: 1.5px solid #EDF2F7;
+    white-space: nowrap;
+    text-align: left;
+}
+
+.table-matriculas-custom th.th-action {
+    text-align: right;
+}
+
+.table-matriculas-custom td {
+    padding: 14px 14px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+    font-size: 0.88rem;
+}
+
+.table-matriculas-custom tr:last-child td {
+    border-bottom: none;
+}
+
+.table-matriculas-custom tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table-matriculas-custom tbody tr:hover {
+    background-color: #FAFAFC;
+}
+
+.student-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #F1F5F9;
+}
+
+.student-name {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1E293B;
+    white-space: nowrap;
+}
+
+.programa-nombre {
+    font-size: 0.88rem;
+    color: #475569;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 190px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.periodo-tag {
+    font-size: 0.88rem;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.fecha-registro {
+    font-size: 0.86rem;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+.monto-valor {
+    font-size: 0.90rem;
+    font-weight: 700;
+    color: #1E293B;
+    white-space: nowrap;
+}
+
+/* ─── Badges de Estado con Punto ─── */
+.badge-status-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 50px;
+    white-space: nowrap;
+}
+
+.badge-status-dot .status-circle {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.badge-status-dot.status-completada {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+.badge-status-dot.status-completada .status-circle {
+    background-color: #16A34A;
+}
+
+.badge-status-dot.status-pendiente {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+.badge-status-dot.status-pendiente .status-circle {
+    background-color: #D97706;
+}
+
+.badge-status-dot.status-en-proceso {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+.badge-status-dot.status-en-proceso .status-circle {
+    background-color: #2563EB;
+}
+
+.badge-status-dot.status-cancelada {
+    background-color: #FEE2E2;
+    color: #C0141B;
+}
+.badge-status-dot.status-cancelada .status-circle {
+    background-color: #DC2626;
+}
+
+/* ─── Botón Acción Ver ─── */
+.link-accion-ver {
+    color: #C0141B;
+    font-weight: 600;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: opacity 0.2s ease, text-decoration 0.2s ease;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+.link-accion-ver:hover {
+    color: #8B1419;
+    text-decoration: underline;
+}
+
+/* ─── Panel Lateral: Próximos Vencimientos ─── */
+.vencimientos-subtitle {
+    font-size: 0.84rem;
+    color: #718096;
+    margin-top: 3px;
+    margin-bottom: 20px;
+}
+
+.vencimiento-card-item {
+    border-radius: 14px;
+    padding: 13px 16px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vencimiento-card-item:hover {
+    transform: translateX(3px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.vencimiento-card-item.vencimiento-alerta {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+}
+
+.vencimiento-card-item.vencimiento-regular {
+    background-color: #FFFFFF;
+    border: 1px solid #F1F5F9;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.vencimiento-title-red {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #C0141B;
+    line-height: 1.25;
+}
+
+.vencimiento-title-dark {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #1F2937;
+    line-height: 1.25;
+}
+
+.vencimiento-caption {
+    font-size: 0.76rem;
+    color: #718096;
+    margin-top: 2px;
+}
+
+.vencimiento-date-red {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #C0141B;
+    white-space: nowrap;
+}
+
+.vencimiento-date-amber {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #B45309;
+    white-space: nowrap;
+}
+
+.vencimiento-date-slate {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #475569;
+    white-space: nowrap;
+}
+
+/* ─── Modal Styles ─── */
+.modal-mercedes .modal-content {
+    border-radius: 20px;
+    border: 1px solid #E2E8F0;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: 'Poppins', sans-serif;
+}
+
+.modal-mercedes .modal-header {
+    border-bottom: 1px solid #F1F5F9;
+    padding: 20px 24px;
+}
+
+.modal-mercedes .modal-title {
+    color: #7B181E;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.modal-mercedes .modal-body {
+    padding: 24px;
+}
+
+.modal-mercedes .modal-footer {
+    border-top: 1px solid #F1F5F9;
+    padding: 16px 24px;
+}
+
+/* ══════════════════════════════════════════
+   FORMULARIO DE REGISTRO DE MATRÍCULA
+   ══════════════════════════════════════════ */
+
+/* Secciones numeradas */
+.reg-section {
+    background: #fff;
+    border: 1px solid #E8EDF5;
+    border-radius: 14px;
+    padding: 20px 20px 22px;
+    position: relative;
+}
+
+.reg-section-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #64748B;
+    margin-bottom: 4px;
+}
+
+.reg-section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8B1419, #C0141B);
+    color: #fff;
+    font-size: 0.78rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+/* Labels de campos */
+.reg-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #64748B;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+/* Inputs, selects, textareas del formulario */
+.reg-input {
+    display: block;
+    width: 100%;
+    padding: 9px 13px;
+    font-size: 0.88rem;
+    color: #1E293B;
+    background: #F8FAFC;
+    border: 1.5px solid #DDE3ED;
+    border-radius: 9px;
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    outline: none;
+    appearance: auto;
+}
+
+.reg-input:focus {
+    border-color: #8B1419;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(139, 20, 25, 0.1);
+}
+
+.reg-input.is-invalid,
+.reg-input:invalid:not(:placeholder-shown) {
+    border-color: #DC2626;
+}
+
+textarea.reg-input {
+    resize: vertical;
+    min-height: 64px;
+}
+
+/* Prefijo S/ para el monto */
+.reg-input-prefix-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.reg-input-prefix {
+    position: absolute;
+    left: 12px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #8B1419;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.reg-input-with-prefix {
+    padding-left: 42px !important;
+}
+
+/* Radio buttons estilizados tipo chip */
+.reg-radio-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    padding: 7px 14px;
+    border-radius: 50px;
+    border: 1.5px solid #DDE3ED;
+    background: #F8FAFC;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #475569;
+    transition: all 0.18s ease;
+    user-select: none;
+}
+
+.reg-radio-option input[type="radio"] {
+    display: none;
+}
+
+.reg-radio-option:has(input:checked) {
+    background: #FEF2F2;
+    border-color: #8B1419;
+    color: #8B1419;
+}
+
+.reg-radio-option:hover {
+    border-color: #8B1419;
+    background: #FEF2F2;
+}
+
+/* Validation feedback */
+.invalid-feedback {
+    font-size: 0.78rem;
+    color: #DC2626;
+    margin-top: 4px;
+}
+
+/* Animación de entrada del modal */
+@keyframes slideUpModal {
+    from { transform: translateY(24px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+}
+
+#modalNuevaMatricula .modal-content {
+    animation: slideUpModal 0.28s ease;
+}
+

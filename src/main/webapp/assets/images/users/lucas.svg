@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="50" fill="#E2E8F0"/>
+  <!-- Hair back -->
+  <path d="M22 45 C22 18 78 18 78 45 C78 75 72 85 72 85 L28 85 Z" fill="#2D3748"/>
+  <!-- Clothes -->
+  <path d="M18 100 C18 78 35 72 50 72 C65 72 82 78 82 100 Z" fill="#D97706"/>
+  <!-- Neck -->
+  <rect x="44" y="60" width="12" height="15" fill="#ED8936"/>
+  <!-- Face -->
+  <ellipse cx="50" cy="46" rx="19" ry="22" fill="#FBD38D"/>
+  <!-- Hair front -->
+  <path d="M26 38 C32 25 68 25 74 38 C68 30 58 28 50 28 C40 28 32 32 26 38 Z" fill="#2D3748"/>
+  <!-- Eyes -->
+  <circle cx="41" cy="45" r="2" fill="#1A202C"/>
+  <circle cx="59" cy="45" r="2" fill="#1A202C"/>
+  <!-- Smile -->
+  <path d="M44 56 Q50 62 56 56" fill="none" stroke="#9B2C2C" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

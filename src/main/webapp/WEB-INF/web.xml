@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+
+    <session-config>
+        <session-timeout>30</session-timeout>
+    </session-config>
+
+    <servlet>
+        <servlet-name>programaServlet</servlet-name>
+        <servlet-class>com.example.plantillaweb.controller.ProgramaServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>programaServlet</servlet-name>
+        <url-pattern>/programas</url-pattern>
+        <url-pattern>/programa</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>moduloFormativoServlet</servlet-name>
+        <servlet-class>com.example.plantillaweb.controller.ModuloFormativoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>moduloFormativoServlet</servlet-name>
+        <url-pattern>/modulos</url-pattern>
+        <url-pattern>/modulo</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>cursoServlet</servlet-name>
+        <servlet-class>com.example.plantillaweb.controller.CursoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>cursoServlet</servlet-name>
+        <url-pattern>/cursos</url-pattern>
+        <url-pattern>/curso</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>matriculaServlet</servlet-name>
+        <servlet-class>com.example.plantillaweb.controller.MatriculaServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>10485760</max-file-size>
+            <max-request-size>52428800</max-request-size>
+            <file-size-threshold>2097152</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>matriculaServlet</servlet-name>
+        <url-pattern>/matricula</url-pattern>
+        <url-pattern>/matriculas</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>pagoServlet</servlet-name>
+        <servlet-class>com.example.plantillaweb.controller.PagoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>pagoServlet</servlet-name>
+        <url-pattern>/pagos</url-pattern>
+        <url-pattern>/pago</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>reporteServlet</servlet-name>
+        <servlet-class>com.example.plantillaweb.controller.ReporteServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>reporteServlet</servlet-name>
+        <url-pattern>/reportes</url-pattern>
+        <url-pattern>/reporte</url-pattern>
+    </servlet-mapping>
+
+    <!-- Encoding UTF-8 para TODAS las JSP/JSPF del proyecto. Sin esto, cada archivo que escriba
+         tildes o ñ directamente (no a través de head.jspf) se lee con el encoding por defecto
+         del servidor y las letras salen mal ("Ã³" en vez de "ó"). Declararlo aquí, una sola vez,
+         evita tener que repetir "<%@ page pageEncoding=... %>" en cada vista nueva. -->
+    <jsp-config>
+        <jsp-property-group>
+            <url-pattern>*.jsp</url-pattern>
+            <url-pattern>*.jspf</url-pattern>
+            <page-encoding>UTF-8</page-encoding>
+        </jsp-property-group>
+    </jsp-config>
+
+    <error-page>
+        <error-code>404</error-code>
+        <location>/WEB-INF/views/error/404.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+    <error-page>
+        <exception-type>java.lang.Exception</exception-type>
+        <location>/WEB-INF/views/error/500.jsp</location>
+    </error-page>
+
+</web-app>

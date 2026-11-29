@@ -1,0 +1,351 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   CONTROL DE PAGOS - CETPRO NUESTRA SEÑORA DE LAS MERCEDES
+   Paleta: Rojo Institucional (#8B1419 / #C0141B), Fondos Claros (#F4F5F8),
+   Cards Modernos, Badges Financieros y Tipografía Poppins.
+   ══════════════════════════════════════════════════════════════════════════════ */
+
+.pagos-page-container {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #2D3748;
+}
+
+/* ─── Encabezado Principal ─── */
+.pagos-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.pagos-title {
+    color: #1A202C;
+    font-size: 2.15rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 4px;
+    letter-spacing: -0.3px;
+}
+
+.pagos-subtitle {
+    color: #718096;
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.badge-sistema-institucional {
+    background-color: #FFFFFF;
+    border: 1.5px solid #F0DCDC;
+    border-radius: 50px;
+    padding: 8px 22px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #8B1A1E;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+/* ─── Tarjetas de Estadísticas Financieras ─── */
+.pago-stat-card {
+    background-color: #FFFFFF;
+    border-radius: 20px;
+    padding: 22px 24px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 160px;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pago-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.pago-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.pago-label-text {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #64748B;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.pago-indicator-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.dot-pago-green  { background-color: #16A34A; }
+.dot-pago-red    { background-color: #DC2626; }
+.dot-pago-blue   { background-color: #2563EB; }
+.dot-pago-orange { background-color: #F59E0B; }
+
+.pago-main-number {
+    font-size: 2.15rem;
+    font-weight: 800;
+    color: #1A1A1A;
+    line-height: 1.15;
+    margin-bottom: 4px;
+}
+
+.pago-main-number.wrap-number {
+    font-size: 1.95rem;
+    line-height: 1.12;
+}
+
+.pago-subtext {
+    font-size: 0.80rem;
+    color: #718096;
+    margin-top: auto;
+    padding-top: 6px;
+    font-weight: 500;
+}
+
+.pago-subtext-trend {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* ─── Barra de Filtros y Herramientas ─── */
+.pagos-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+
+.pagos-search-container {
+    position: relative;
+    flex: 1 1 280px;
+    max-width: 380px;
+}
+
+.pagos-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #94A3B8;
+    font-size: 0.95rem;
+}
+
+.pagos-search-input {
+    width: 100%;
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 11px 14px 11px 40px;
+    font-size: 0.90rem;
+    color: #334155;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagos-search-input:focus {
+    border-color: #8B1A1E;
+    box-shadow: 0 0 0 3px rgba(139, 26, 30, 0.12);
+}
+
+.btn-rango-fechas {
+    background-color: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 10px 18px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #4A5568;
+    font-family: 'Poppins', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-rango-fechas:hover {
+    background-color: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+.btn-exportar-reporte {
+    background-color: #8B1419;
+    background: #8B1419;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 22px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: 'Poppins', sans-serif;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(139, 20, 25, 0.35);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    margin-left: auto;
+}
+
+.btn-exportar-reporte:hover {
+    background-color: #6E0F13;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(110, 15, 19, 0.45);
+    color: #FFFFFF !important;
+}
+
+/* ─── Tarjeta Principal de Transacciones ─── */
+.transacciones-card {
+    background-color: #FFFFFF;
+    border-radius: 22px;
+    padding: 26px 28px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.025);
+    width: 100%;
+}
+
+.transacciones-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.transacciones-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #1A202C;
+    margin-bottom: 0;
+}
+
+.transacciones-counter {
+    color: #718096;
+    font-size: 0.86rem;
+    font-weight: 500;
+}
+
+/* ─── Tabla de Historial de Transacciones ─── */
+.table-pagos-custom {
+    width: 100%;
+    margin-top: 6px;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-pagos-custom th {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #718096;
+    padding: 12px 16px;
+    border-bottom: 1.5px solid #EDF2F7;
+    white-space: nowrap;
+    text-align: left;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.table-pagos-custom td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #F1F5F9;
+    vertical-align: middle;
+    font-size: 0.88rem;
+}
+
+.table-pagos-custom tr:last-child td {
+    border-bottom: none;
+}
+
+.table-pagos-custom tbody tr {
+    transition: background-color 0.15s ease;
+}
+
+.table-pagos-custom tbody tr:hover {
+    background-color: #FAFAFC;
+}
+
+.pago-estudiante-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: #F1F5F9;
+}
+
+.pago-estudiante-nombre {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #1E293B;
+    white-space: nowrap;
+}
+
+.pago-concepto-texto {
+    font-size: 0.88rem;
+    color: #475569;
+    white-space: nowrap;
+}
+
+.pago-monto-texto {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #1E293B;
+    white-space: nowrap;
+}
+
+.pago-fecha-texto {
+    font-size: 0.86rem;
+    color: #64748B;
+    white-space: nowrap;
+}
+
+.pago-metodo-texto {
+    font-size: 0.88rem;
+    color: #475569;
+    white-space: nowrap;
+}
+
+/* ─── Badges de Estado Financiero ─── */
+.badge-pago-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 5px 16px;
+    border-radius: 50px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.badge-pago-pagado {
+    background-color: #DCFCE7;
+    color: #15803D;
+}
+
+.badge-pago-pendiente {
+    background-color: #FEF3C7;
+    color: #B45309;
+}
+
+.badge-pago-vencido {
+    background-color: #FEE2E2;
+    color: #C0141B;
+}

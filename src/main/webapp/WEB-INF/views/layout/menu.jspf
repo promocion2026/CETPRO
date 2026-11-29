@@ -1,0 +1,363 @@
+<%-- Sidebar + estructura institucional. Se incluye en toda página privada, justo después de head.jspf. --%>
+
+<style>
+    /* ─── SIDEBAR DARK SLATE - CETPRO MERCEDES ─── */
+    .sidebar-mercedes {
+        width: 250px !important;
+        min-width: 250px !important;
+        background-color: #141721 !important;
+        background: #141721 !important;
+        color: #F8E7E7;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid #1E2333 !important;
+        padding: 24px 16px 20px 16px;
+        z-index: 1040;
+    }
+
+    @media (min-width: 992px) {
+        .sidebar-mercedes {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            height: 100vh;
+        }
+        .main-wrapper-mercedes {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            background-color: #F4F5F8;
+            min-height: 100vh;
+        }
+    }
+
+    @media (max-width: 991.98px) {
+        .sidebar-mercedes {
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 270px !important;
+        }
+        .main-wrapper-mercedes {
+            width: 100%;
+            background-color: #F4F5F8;
+            min-height: 100vh;
+        }
+    }
+
+    .sidebar-brand-cetpro {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 0 4px 22px 4px;
+        margin-bottom: 14px;
+        text-decoration: none;
+    }
+
+    .sidebar-brand-cetpro:hover {
+        text-decoration: none;
+    }
+
+    .sidebar-brand-logo {
+        width: 44px;
+        height: 44px;
+        object-fit: contain;
+        border-radius: 50%;
+    }
+
+    .sidebar-brand-title {
+        display: block;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        line-height: 1.2;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .sidebar-brand-subtitle {
+        display: block;
+        font-size: 0.74rem;
+        color: #8F97A8;
+        font-weight: 400;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .sidebar-menu-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex-grow: 1;
+    }
+
+    .sidebar-item-link {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 18px;
+        border-radius: 14px;
+        font-size: 0.94rem;
+        font-weight: 500;
+        color: #8F97A8;
+        text-decoration: none;
+        transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .sidebar-item-link i {
+        font-size: 1.1rem;
+        width: 22px;
+        text-align: center;
+    }
+
+    .sidebar-item-link:hover {
+        background-color: rgba(255, 255, 255, 0.08);
+        color: #FFFFFF;
+        text-decoration: none;
+        transform: translateX(5px);
+    }
+
+    .sidebar-item-link.active {
+        background-color: #C0141B !important;
+        background: #C0141B !important;
+        color: #FFFFFF !important;
+        font-weight: 600;
+        box-shadow: 0 4px 14px rgba(192, 20, 27, 0.4);
+    }
+
+    .sidebar-item-link.active:hover {
+        background-color: #A31117 !important;
+        background: #A31117 !important;
+        color: #FFFFFF !important;
+        transform: translateX(5px);
+    }
+
+    .sidebar-item-link.active i {
+        color: #FFFFFF !important;
+    }
+
+    .sidebar-user-footer-card {
+        margin-top: auto;
+        background-color: #1C202C;
+        border: 1px solid #282D3D;
+        border-radius: 14px;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .sidebar-user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .sidebar-user-name {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #FFFFFF;
+        line-height: 1.2;
+        font-family: 'Poppins', sans-serif;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 120px;
+    }
+
+    .sidebar-user-role {
+        display: block;
+        font-size: 0.70rem;
+        color: #7E8799;
+        font-family: 'Poppins', sans-serif;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 120px;
+    }
+
+    .sidebar-logout-btn {
+        background: transparent;
+        border: none;
+        color: #7E8799;
+        padding: 6px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.95rem;
+        transition: all 0.2s ease;
+    }
+
+    .sidebar-logout-btn:hover {
+        color: #FF6B6B;
+        background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .topbar-mercedes {
+        background-color: transparent !important;
+        border: none !important;
+    }
+</style>
+
+<div class="app-shell">
+    <!-- Sidebar estilo Figma CETPRO Mercedes -->
+    <div class="offcanvas-lg offcanvas-start sidebar-mercedes" tabindex="-1" id="sidebar">
+        
+        <!-- Header con Logo y Título -->
+        <a class="sidebar-brand-cetpro" href="${ctx}/dashboard">
+            <img src="${ctx}/assets/images/logo/logo_cetpro.png" alt="CETPRO Mercedes" class="sidebar-brand-logo">
+            <div class="sidebar-brand-text">
+                <span class="sidebar-brand-title">Mercedes</span>
+                <span class="sidebar-brand-subtitle">Gestión Institucional</span>
+            </div>
+            <button type="button" class="btn-close btn-close-white d-lg-none ms-auto" data-bs-dismiss="offcanvas" data-bs-target="#sidebar"></button>
+        </a>
+
+        <!-- Lista de Navegación -->
+        <c:set var="uRol" value="${sessionScope.usuario}" />
+        <ul class="sidebar-menu-list">
+            <li>
+                <a class="sidebar-item-link ${activo == 'dashboard' ? 'active' : ''}" href="${ctx}/dashboard">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Inicio</span>
+                </a>
+            </li>
+            <c:if test="${uRol.administrador || uRol.secretaria}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'estudiantes' || activo == 'personas' ? 'active' : ''}" href="${ctx}/personas">
+                        <i class="fa-solid fa-users"></i>
+                        <span>Estudiantes</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-item-link ${activo == 'matriculas' || activo == 'matricula' ? 'active' : ''}" href="${ctx}/matricula">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Matrículas</span>
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${uRol.administrador || uRol.secretaria || uRol.docente}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'academico' ? 'active' : ''}" href="${ctx}/academico">
+                        <i class="fa-solid fa-sitemap"></i>
+                        <span>Org. Académica</span>
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${uRol.administrador}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'programas' ? 'active' : ''}" href="${ctx}/programas">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>Programas</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-item-link ${activo == 'modulos' || activo == 'modulo' ? 'active' : ''}" href="${ctx}/modulos">
+                        <i class="fa-solid fa-cubes"></i>
+                        <span>Módulos</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-item-link ${activo == 'cursos' ? 'active' : ''}" href="${ctx}/cursos">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Cursos</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="sidebar-item-link ${activo == 'periodos' ? 'active' : ''}" href="${ctx}/periodos">
+                        <i class="fa-solid fa-calendar-days"></i>
+                        <span>Períodos</span>
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${uRol.administrador || uRol.secretaria}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'docentes' || activo == 'docente' ? 'active' : ''}" href="${ctx}/docentes">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>Docentes</span>
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${uRol.administrador || uRol.tesoreria}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'pagos' || activo == 'pago' ? 'active' : ''}" href="${ctx}/pagos">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <span>Pagos</span>
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${uRol.administrador}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'productos' ? 'active' : ''}" href="${ctx}/productos">
+                        <i class="fa-solid fa-box"></i>
+                        <span>Productos</span>
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${uRol.administrador || uRol.secretaria || uRol.tesoreria}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'reportes' || activo == 'reporte' ? 'active' : ''}" href="${ctx}/reportes">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <span>Reportes</span>
+                    </a>
+                </li>
+            </c:if>
+            <c:if test="${uRol.administrador}">
+                <li>
+                    <a class="sidebar-item-link ${activo == 'usuarios' || activo == 'configuracion' ? 'active' : ''}" href="${ctx}/usuarios">
+                        <i class="fa-solid fa-gear"></i>
+                        <span>Configuración</span>
+                    </a>
+                </li>
+            </c:if>
+        </ul>
+
+        <!-- Perfil de Usuario en el pie del Sidebar -->
+        <div class="sidebar-user-footer-card">
+            <div class="d-flex align-items-center gap-2">
+                <img src="${ctx}/assets/images/users/admin_avatar.svg" alt="Admin" class="sidebar-user-avatar">
+                <div>
+                    <span class="sidebar-user-name">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.usuario.nombres}">
+                                <c:out value="${sessionScope.usuario.nombres}" />
+                            </c:when>
+                            <c:otherwise>Admin Mercedes</c:otherwise>
+                        </c:choose>
+                    </span>
+                    <span class="sidebar-user-role">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.usuario.nombreRol}">
+                                <c:out value="${sessionScope.usuario.nombreRol}" /> Principal
+                            </c:when>
+                            <c:otherwise>Administrador Principal</c:otherwise>
+                        </c:choose>
+                    </span>
+                </div>
+            </div>
+            <form method="post" action="${ctx}/logout" class="m-0">
+                <input type="hidden" name="_csrf" value="${sessionScope.csrf}">
+                <button type="submit" class="sidebar-logout-btn" title="Cerrar sesión">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contenedor Principal -->
+    <div class="main-wrapper main-wrapper-mercedes">
+        <!-- Barra superior móvil solo para pantallas pequeñas -->
+        <nav class="navbar topbar topbar-mercedes d-lg-none px-3 py-2 border-bottom">
+            <button class="btn btn-outline-danger btn-sm" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar">
+                <i class="fa-solid fa-bars me-1"></i> Menú
+            </button>
+            <span class="fw-bold" style="color: #681316; font-family: 'Poppins', sans-serif;">CETPRO Mercedes</span>
+        </nav>
+
+        <main class="contenido p-3 p-md-4 p-xl-4" style="background-color: #F4F5F8; flex-grow: 1;">
+            <div class="page-content mb-0">

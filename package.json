@@ -1,0 +1,19 @@
+{
+  "name": "plantillaweb",
+  "version": "1.0.0",
+  "description": "Plantilla base para crear aplicaciones web con **Servlets + JSP** (sin frameworks), pensada para ser fácil de leer y fácil de copiar cuando se necesite un módulo nuevo.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "cypress": "16.2.1"
+  },
+  "allowScripts": {
+    "cypress@16.2.1": true
+  }
+}

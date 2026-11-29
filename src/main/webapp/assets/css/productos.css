@@ -1,0 +1,195 @@
+:root {
+    --prod-azul: #1677f2;
+    --prod-verde: #10b981;
+    --prod-ambar: #f59e0b;
+    --prod-rojo: #ef4444;
+}
+
+.prod-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.prod-overline {
+    display: block;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.prod-titulo {
+    margin: .1rem 0 .3rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+}
+
+.prod-stat {
+    --stat-color: var(--prod-azul);
+    --stat-tinte: rgba(22, 119, 242, .1);
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    height: 100%;
+    padding: .9rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(120deg, var(--surface) 35%, var(--stat-tinte));
+    box-shadow: var(--shadow-sm);
+}
+
+.prod-stat--azul  { --stat-color: var(--prod-azul);  --stat-tinte: rgba(22, 119, 242, .1); }
+.prod-stat--verde { --stat-color: var(--prod-verde); --stat-tinte: rgba(16, 185, 129, .1); }
+.prod-stat--ambar { --stat-color: var(--prod-ambar); --stat-tinte: rgba(245, 158, 11, .12); }
+.prod-stat--rojo  { --stat-color: var(--prod-rojo);  --stat-tinte: rgba(239, 68, 68, .1); }
+
+.prod-stat-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    background-color: var(--stat-tinte);
+    color: var(--stat-color);
+    font-size: 1.2rem;
+}
+
+.prod-stat-valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--text-primary);
+}
+
+.prod-stat-etiqueta {
+    margin-top: .15rem;
+    font-size: .8125rem;
+    color: var(--text-secondary);
+}
+
+.prod-panel {
+    padding: 1rem 1.15rem;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.prod-panel-header {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin-bottom: .75rem;
+}
+
+.prod-panel-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+}
+
+.prod-panel-icono--azul {
+    background-color: rgba(22, 119, 242, .12);
+    color: var(--prod-azul);
+}
+
+.prod-panel-titulo {
+    margin: 0;
+    font-size: .975rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.prod-panel-subtitulo {
+    display: block;
+    margin-top: .1rem;
+    font-size: .8125rem;
+    color: var(--text-muted);
+}
+
+.prod-btn-nuevo {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .6rem 1.1rem;
+    border: none;
+    border-radius: var(--radius-md);
+    background-color: var(--prod-azul);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 6px 16px rgba(22, 119, 242, .25);
+}
+
+.prod-btn-nuevo:hover,
+.prod-btn-nuevo:focus {
+    background-color: #0f63d1;
+    color: #fff;
+}
+
+.prod-codigo {
+    display: inline-block;
+    padding: .15rem .5rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--surface-hover);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: .78rem;
+    font-weight: 600;
+}
+
+.prod-nombre {
+    display: block;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.prod-descripcion {
+    display: block;
+    max-width: 280px;
+    font-size: .78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.prod-stock {
+    display: block;
+    color: var(--text-primary);
+    font-size: .9rem;
+}
+
+.prod-stock-min {
+    display: block;
+    font-size: .72rem;
+    color: var(--text-muted);
+}
+
+.prod-input-codigo {
+    text-transform: uppercase;
+}
+
+.prod-ayuda {
+    font-size: .78rem;
+    color: var(--text-muted);
+    line-height: 1.35;
+}
+
+.prod-ayuda i {
+    color: var(--prod-azul);
+    margin-right: .25rem;
+}

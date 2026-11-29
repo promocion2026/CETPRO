@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4A5568"/>
+      <stop offset="100%" stop-color="#2D3748"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url(#bg)"/>
+  <!-- Hair back -->
+  <path d="M26 40 C26 22 74 22 74 40 C74 58 70 70 70 70 L30 70 Z" fill="#1A202C"/>
+  <!-- Body / Blazer -->
+  <path d="M20 100 C20 78 35 70 50 70 C65 70 80 78 80 100 Z" fill="#1A202C"/>
+  <path d="M38 72 L50 90 L62 72 Z" fill="#FFFFFF"/>
+  <path d="M44 80 L50 90 L56 80 Z" fill="#319795"/>
+  <!-- Neck -->
+  <rect x="44" y="58" width="12" height="15" fill="#E2A77E"/>
+  <!-- Face -->
+  <ellipse cx="50" cy="46" rx="18" ry="21" fill="#F6C6A2"/>
+  <!-- Hair front -->
+  <path d="M28 38 C32 25 68 25 72 38 C68 32 60 30 50 30 C38 30 32 34 28 38 Z" fill="#1A202C"/>
+  <!-- Glasses -->
+  <rect x="35" y="42" width="12" height="8" rx="2" fill="none" stroke="#2D3748" stroke-width="2"/>
+  <rect x="53" y="42" width="12" height="8" rx="2" fill="none" stroke="#2D3748" stroke-width="2"/>
+  <line x1="47" y1="46" x2="53" y2="46" stroke="#2D3748" stroke-width="2"/>
+  <!-- Eyes -->
+  <circle cx="41" cy="46" r="1.5" fill="#2D3748"/>
+  <circle cx="59" cy="46" r="1.5" fill="#2D3748"/>
+  <!-- Smile -->
+  <path d="M45 56 Q50 61 55 56" fill="none" stroke="#C53030" stroke-width="2" stroke-linecap="round"/>
+</svg>
