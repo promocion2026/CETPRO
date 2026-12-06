@@ -291,14 +291,6 @@
                     </a>
                 </li>
             </c:if>
-            <c:if test="${uRol.administrador}">
-                <li>
-                    <a class="sidebar-item-link ${activo == 'productos' ? 'active' : ''}" href="${ctx}/productos">
-                        <i class="fa-solid fa-box"></i>
-                        <span>Productos</span>
-                    </a>
-                </li>
-            </c:if>
             <c:if test="${uRol.administrador || uRol.secretaria || uRol.tesoreria}">
                 <li>
                     <a class="sidebar-item-link ${activo == 'reportes' || activo == 'reporte' ? 'active' : ''}" href="${ctx}/reportes">

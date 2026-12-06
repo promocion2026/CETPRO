@@ -110,7 +110,12 @@ public class Conexion {
             @Override
             public Object invoke(Object proxy, Method metodo, Object[] argumentos) throws Throwable {
                 if ("close".equals(metodo.getName())) {
-                    pool.put(real);
+                    if (!pool.offer(real)) {
+                        try {
+                            real.close();
+                        } catch (SQLException ignored) {
+                        }
+                    }
                     return null;
                 }
                 try {

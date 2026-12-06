@@ -518,10 +518,27 @@ public class MatriculaServlet extends HttpServlet {
             throws ServletException, IOException {
 
         request.setCharacterEncoding("UTF-8");
-        String accion;
+        System.out.println("[DIAG-MATRICULA] Inicio doPost");
+        boolean esMultipart = request.getContentType() != null
+                && request.getContentType().toLowerCase(Locale.ROOT).startsWith("multipart/");
+        Collection<Part> parts = null;
+        String accion = null;
         try {
+            if (esMultipart) {
+                System.out.println("[DIAG-MATRICULA] Iniciando request.getParts()");
+                parts = request.getParts();
+                System.out.println("[DIAG-MATRICULA] request.getParts() completado. Total partes=" + parts.size());
+            }
             accion = request.getParameter("accion");
+            if (accion == null && esMultipart) {
+                Part accionPart = request.getPart("accion");
+                if (accionPart != null) {
+                    accion = new String(accionPart.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+                }
+            }
+            System.out.println("[DIAG-MATRICULA] accion=" + accion);
         } catch (IllegalStateException exLimite) {
+            System.out.println("[DIAG-MATRICULA] Error limite al leer accion: " + exLimite.getClass().getName() + " - " + exLimite.getMessage());
             LOG.log(Level.WARNING, "Archivo adjunto excedió el límite multipart configurado: {0}", exLimite.getMessage());
             Flash.error(request, "Uno de los archivos supera el tamaño máximo permitido (10 MB por archivo / 50 MB total).");
             response.sendRedirect(request.getContextPath() + "/matricula?accion=nueva");
@@ -531,10 +548,8 @@ public class MatriculaServlet extends HttpServlet {
         if ("guardar".equals(accion)) {
             // 0. Validar TODOS los archivos doc_* ANTES de escribir en la base de datos
             Map<String, ValidatedFile> documentosValidados = new LinkedHashMap<>();
-            if (request.getContentType() != null
-                    && request.getContentType().toLowerCase(Locale.ROOT).startsWith("multipart/")) {
+            if (esMultipart && parts != null) {
                 try {
-                    Collection<Part> parts = request.getParts();
                     for (Part part : parts) {
                         if (part.getName() != null && part.getName().startsWith("doc_")) {
                             String nombreSubido = part.getSubmittedFileName();
@@ -544,12 +559,15 @@ public class MatriculaServlet extends HttpServlet {
                             }
                         }
                     }
+                    System.out.println("[DIAG-MATRICULA] Documentos validados=" + documentosValidados.size());
                 } catch (IllegalStateException exLimite) {
+                    System.out.println("[DIAG-MATRICULA] Error limite en getParts(): " + exLimite.getClass().getName() + " - " + exLimite.getMessage());
                     LOG.log(Level.WARNING, "Carga multipart excedió el límite permitido: {0}", exLimite.getMessage());
                     Flash.error(request, "Uno de los archivos supera el tamaño máximo permitido (10 MB por archivo / 50 MB total).");
                     response.sendRedirect(request.getContextPath() + "/matricula?accion=nueva");
                     return;
                 } catch (DocumentValidationException exVal) {
+                    System.out.println("[DIAG-MATRICULA] Error validacion documento: " + exVal.getClass().getName() + " - " + exVal.getMessage());
                     LOG.log(Level.WARNING, "Archivo de matrícula rechazado por validación: {0}", exVal.getMessage());
                     Flash.error(request, exVal.getMessage());
                     response.sendRedirect(request.getContextPath() + "/matricula?accion=nueva");
@@ -848,7 +866,9 @@ public class MatriculaServlet extends HttpServlet {
                             docModel.setEstado("Presentado");
                             documentoDAO.registrarDocumento(docModel);
                         }
+                        System.out.println("[DIAG-MATRICULA] Documentos guardados=" + archivosGuardadosEnDisco.size());
                     } catch (Exception exDoc) {
+                        System.out.println("[DIAG-MATRICULA] Error guardando documentos: " + exDoc.getClass().getName() + " - " + exDoc.getMessage() + " | causa=" + (exDoc.getCause() != null ? exDoc.getCause().getClass().getName() + ": " + exDoc.getCause().getMessage() : "null"));
                         for (String nombreGuardado : archivosGuardadosEnDisco) {
                             storageService.eliminarSilencioso(nombreGuardado);
                         }
@@ -860,6 +880,7 @@ public class MatriculaServlet extends HttpServlet {
                 }
 
             } catch (Exception e) {
+                System.out.println("[DIAG-MATRICULA] Error BD matricula: " + e.getClass().getName() + " - " + e.getMessage() + " | causa=" + (e.getCause() != null ? e.getCause().getClass().getName() + ": " + e.getCause().getMessage() : "null"));
                 LOG.log(Level.SEVERE, "Error registrando matrícula en base de datos", e);
                 Flash.error(request, "No se pudo completar el registro de matrícula en la base de datos. Intenta nuevamente.");
                 response.sendRedirect(request.getContextPath() + "/matricula?accion=nueva");
@@ -867,10 +888,12 @@ public class MatriculaServlet extends HttpServlet {
             }
 
             if (idMatriculaFinal <= 0) {
+                System.out.println("[DIAG-MATRICULA] idMatriculaFinal <= 0, redirigiendo con error");
                 Flash.error(request, "No se pudo guardar la matrícula en SQL Server. Intenta nuevamente.");
                 response.sendRedirect(request.getContextPath() + "/matricula?accion=nueva");
                 return;
             }
+            System.out.println("[DIAG-MATRICULA] Matricula guardada OK, preparando respuesta final");
 
             Usuario uReg = (Usuario) request.getSession().getAttribute("usuario");
             auditoriaDAO.registrar("matricula", "CREAR", idMatriculaFinal,

@@ -463,9 +463,7 @@
                         </div>
 
                         <div class="mt-4 pt-3 border-top text-center" style="font-size:0.7rem;color:#94A3B8;">
-                            Documento emitido electrónicamente el <%=
-                                java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd 'de'
-                                MMMM 'de' yyyy", new java.util.Locale("es","ES"))) %> a través del Sistema Integrado de
+                            Documento emitido electrónicamente el <%= java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd 'de' MMMM 'de' yyyy", new java.util.Locale("es","ES"))) %> a través del Sistema Integrado de
                                 Matrícula del CETPRO "Nuestra Señora de las Mercedes".
                         </div>
 

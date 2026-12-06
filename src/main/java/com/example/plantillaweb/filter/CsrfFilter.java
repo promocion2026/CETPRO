@@ -43,8 +43,18 @@ public class CsrfFilter extends HttpFilter {
         }
 
         if ("POST".equalsIgnoreCase(request.getMethod())) {
-            String tokenRecibido = request.getParameter("_csrf");
+            String headerToken = request.getHeader("X-CSRF-Token");
+            String tokenRecibido = headerToken;
+            if (tokenRecibido == null || tokenRecibido.isBlank()) {
+                tokenRecibido = request.getParameter("_csrf");
+            }
             if (tokenRecibido == null || !tokenRecibido.equals(token)) {
+                System.out.println("[DIAG-CSRF] 403 ruta=" + ruta
+                        + " isNewSession=" + session.isNew()
+                        + " headerPresent=" + (headerToken != null && !headerToken.isBlank())
+                        + " contentType=" + request.getContentType()
+                        + " expectedLen=" + (token != null ? token.length() : -1)
+                        + " receivedLen=" + (tokenRecibido != null ? tokenRecibido.length() : -1));
                 response.sendError(HttpServletResponse.SC_FORBIDDEN, "Token CSRF inválido");
                 return;
             }
