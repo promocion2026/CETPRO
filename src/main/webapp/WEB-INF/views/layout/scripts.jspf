@@ -13,16 +13,16 @@
     <c:remove var="flashTipo" scope="session" />
 </c:if>
 
-<script src="${ctx}/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="${ctx}/assets/libs/simplebar/simplebar.min.js"></script>
-<script src="${ctx}/assets/libs/jquery/jquery.min.js"></script>
-<script src="${ctx}/assets/libs/datatables/jquery.dataTables.min.js"></script>
-<script src="${ctx}/assets/libs/datatables/dataTables.bootstrap5.min.js"></script>
-<script src="${ctx}/assets/libs/datatables/dataTables.responsive.min.js"></script>
-<script src="${ctx}/assets/libs/datatables/responsive.bootstrap5.min.js"></script>
-<script src="${ctx}/assets/js/datatables-es.js"></script>
-<script src="${ctx}/assets/libs/sweetalert2/sweetalert2.all.min.js"></script>
-<script src="${ctx}/assets/js/app.js"></script>
-<script src="${ctx}/assets/js/navegacion-spa.js"></script>
+<script defer src="${ctx}/assets/libs/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script defer src="${ctx}/assets/libs/simplebar/simplebar.min.js"></script>
+<script defer src="${ctx}/assets/libs/jquery/jquery.min.js"></script>
+<script defer src="${ctx}/assets/libs/datatables/jquery.dataTables.min.js"></script>
+<script defer src="${ctx}/assets/libs/datatables/dataTables.bootstrap5.min.js"></script>
+<script defer src="${ctx}/assets/libs/datatables/dataTables.responsive.min.js"></script>
+<script defer src="${ctx}/assets/libs/datatables/responsive.bootstrap5.min.js"></script>
+<script defer src="${ctx}/assets/js/datatables-es.js"></script>
+<script defer src="${ctx}/assets/libs/sweetalert2/sweetalert2.all.min.js"></script>
+<script defer src="${ctx}/assets/js/app.js"></script>
+<script defer src="${ctx}/assets/js/navegacion-spa.js"></script>
 </body>
 </html>

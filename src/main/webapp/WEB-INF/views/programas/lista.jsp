@@ -257,14 +257,21 @@
 <script>
 (function () {
     "use strict";
-    var tabla = document.getElementById("tablaProgramas");
-    if (tabla && typeof $.fn.DataTable !== "undefined") {
-        $(tabla).DataTable({
-            language: window.datatables_es_config || {},
-            pageLength: 25,
-            order: [[1, "asc"]],
-            columnDefs: [{ orderable: false, targets: [-1] }]
-        });
+    function inicializarTablaProgramas() {
+        var tabla = document.getElementById("tablaProgramas");
+        if (tabla && typeof $ !== "undefined" && typeof $.fn.DataTable !== "undefined") {
+            $(tabla).DataTable({
+                language: window.datatables_es_config || {},
+                pageLength: 25,
+                order: [[1, "asc"]],
+                columnDefs: [{ orderable: false, targets: [-1] }]
+            });
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", inicializarTablaProgramas);
+    } else {
+        inicializarTablaProgramas();
     }
 
     window.abrirModalNuevoPrograma = function () {

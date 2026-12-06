@@ -301,14 +301,21 @@
 <script>
 (function () {
     "use strict";
-    var tabla = document.getElementById("tablaModulos");
-    if (tabla && typeof $.fn.DataTable !== "undefined") {
-        $(tabla).DataTable({
-            language: window.datatables_es_config || {},
-            pageLength: 25,
-            order: [[0, "asc"], [1, "asc"]],
-            columnDefs: [{ orderable: false, targets: [-1] }]
-        });
+    function inicializarTablaModulos() {
+        var tabla = document.getElementById("tablaModulos");
+        if (tabla && typeof $ !== "undefined" && typeof $.fn.DataTable !== "undefined") {
+            $(tabla).DataTable({
+                language: window.datatables_es_config || {},
+                pageLength: 25,
+                order: [[0, "asc"], [1, "asc"]],
+                columnDefs: [{ orderable: false, targets: [-1] }]
+            });
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", inicializarTablaModulos);
+    } else {
+        inicializarTablaModulos();
     }
 
     window.abrirModalNuevoModulo = function () {

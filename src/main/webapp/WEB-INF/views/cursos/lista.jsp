@@ -362,17 +362,24 @@
     "use strict";
 
     // ── DataTables ──────────────────────────────────────────────────────────
-    var tabla = document.getElementById("tablaCursos");
-    if (tabla && typeof $.fn.DataTable !== "undefined") {
-        $(tabla).DataTable({
-            language: window.datatables_es_config || {},
-            pageLength: 25,
-            order: [[3, "asc"], [4, "asc"], [1, "asc"]],
-            responsive: true,
-            columnDefs: [
-                { orderable: false, targets: [-1] }
-            ]
-        });
+    function inicializarTablaCursos() {
+        var tabla = document.getElementById("tablaCursos");
+        if (tabla && typeof $ !== "undefined" && typeof $.fn.DataTable !== "undefined") {
+            $(tabla).DataTable({
+                language: window.datatables_es_config || {},
+                pageLength: 25,
+                order: [[3, "asc"], [4, "asc"], [1, "asc"]],
+                responsive: true,
+                columnDefs: [
+                    { orderable: false, targets: [-1] }
+                ]
+            });
+        }
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", inicializarTablaCursos);
+    } else {
+        inicializarTablaCursos();
     }
 
     // ── Módulos formativos dependientes ──────────────────────────────────

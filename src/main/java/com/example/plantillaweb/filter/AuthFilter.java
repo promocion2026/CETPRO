@@ -30,7 +30,7 @@ public class AuthFilter extends HttpFilter {
         String ruta = request.getRequestURI().substring(contexto.length());
 
         if (ruta.startsWith("/assets/")) {
-            response.setHeader("Cache-Control", "no-cache");
+            response.setHeader("Cache-Control", "public, max-age=86400");
         } else {
             response.setHeader("Cache-Control", "no-cache, no-store, must-revalidate");
             response.setHeader("Pragma", "no-cache");
